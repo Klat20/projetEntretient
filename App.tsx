@@ -1,20 +1,37 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { AppProvider } from './AppContext';
+import { NotificationProvider } from './NotificationContext';
+import './global.css'
+import Enregitre from './frontEnd/enregistre';
+import Affiche from './frontEnd/affiche';
+import { Provider as PaperProvider } from 'react-native-paper';
 
+
+
+//  fonction qui me permet de navigue vers une autre page
 export default function App() {
+  
+  const Stack = createNativeStackNavigator();
+
+  
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <AppProvider>
+    <NotificationProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          // retirer le nom de la page sur lequel je suis
+          screenOptions={{ headerShown: true }}>
+          
+          <Stack.Screen name="Home" component={Enregitre} />
+          <Stack.Screen name="affiche" component={Affiche} />
+          
+        </Stack.Navigator>
+      </NavigationContainer>
+    </NotificationProvider>
+    </AppProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+
